@@ -5,6 +5,7 @@ import {
   Bullet,
   BulletList,
   Eyebrow,
+  Figure,
   Heading,
   Letterhead,
   Note,
@@ -214,6 +215,21 @@ const STORYBOARD: [string, string][] = [
   ["15 to 20 s", "The sun touches the water. On screen: Candy’s, Kokrobite."],
 ];
 
+/** The fee, set by the owner on 16/12/2026. Stated once here and used by the price part. */
+const MONTHLY_FEE = 3500;
+const PILOT_MONTHS = 2;
+const ghs = (n: number) => `GHS ${n.toLocaleString("en-GB")}`;
+
+const COVERED = [
+  "Two shoot days a month",
+  "15 videos and 12 photos",
+  "Stories four days a week",
+  "One Google post a week",
+  "Review replies and messages",
+  "Pages run around the clock",
+  "A report each month",
+];
+
 const YOURS = [
   "Access to the Google listing account.",
   "One number for calls and WhatsApp.",
@@ -221,10 +237,8 @@ const YOURS = [
 ];
 
 const DATES: [string, string][] = [
-  ["First", "You send us the three things above"],
-  ["Two days later", "Google, Bolt, the directories and the social accounts set right"],
-  ["Then", "The first shoot, on a day we agree with you. The two month pilot starts after it."],
-  ["During the pilot", "Two shoot days a month"],
+  ["First", "You send the three things. We fix the listings in two days."],
+  ["Then", "The first shoot, on a day we agree. The pilot starts after it."],
   ["End of the pilot", "We review it together and decide the next step"],
 ];
 
@@ -329,7 +343,8 @@ function H({ children }: { children: React.ReactNode }) {
  *  - Rewritten short on 16/12/2026 at the owner's ask: plain formatting, four pages at most,
  *    straight to the point, no shared folder. The diagram version is in git (69b3006).
  *  - Not a rebrand. The logo and colours stay.
- *  - No price yet and no "We give first" panel, by the owner's choice on 16/12/2026.
+ *  - No "We give first" panel, by the owner's choice on 16/12/2026. The fee, GHS 3,500 a month,
+ *    was added the same day.
  *  - "People who buy from boat" was read as Bolt Food buyers.
  */
 export function CandysVisibilityProposal({ record }: { record: DocumentRecord }) {
@@ -439,6 +454,11 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
             <Bullet key={h}>{h}</Bullet>
           ))}
         </BulletList>
+        <P className="mt-3">
+          The report measures from where Candy’s stands today: 42 Google reviews at 4.3, 38 Bolt
+          ratings at 4.3 and no social pages. Nobody can promise a set number of followers or
+          guests.
+        </P>
       </Section>
 
       <Section avoidBreak className="page-landscape mb-8">
@@ -495,22 +515,31 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
         </div>
       </Section>
 
-      <Section className="mb-8">
+      <Section avoidBreak className="mb-8">
+        <H>The price</H>
+        <Panel tone="base">
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <Figure value={ghs(MONTHLY_FEE)} caption="a month" />
+            <p className="max-w-[20rem] text-[length:var(--doc-t-xs)] leading-[1.6] text-[var(--doc-ink-body)] sm:text-right">
+              The two month pilot comes to {ghs(MONTHLY_FEE * PILOT_MONTHS)}. Ad money for boosts
+              is separate.
+            </p>
+          </div>
+          <BulletList className="mt-4 grid space-y-0 gap-y-1 sm:grid-cols-2 sm:gap-x-8">
+            {COVERED.map((c) => (
+              <Bullet key={c}>{c}</Bullet>
+            ))}
+          </BulletList>
+        </Panel>
+      </Section>
+
+      <Section avoidBreak className="mb-8">
         <H>What we need from you</H>
         <BulletList className="space-y-1.5">
           {YOURS.map((y) => (
             <Bullet key={y}>{y}</Bullet>
           ))}
         </BulletList>
-      </Section>
-
-      <Section className="mb-8">
-        <H>How we measure it</H>
-        <P>
-          We start from 42 Google reviews at 4.3, 38 Bolt ratings at 4.3, and no social pages. The
-          monthly report measures against these. Nobody can promise a set number of followers or
-          guests.
-        </P>
       </Section>
 
       <Section avoidBreak className="mb-8">
@@ -529,13 +558,13 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
         </table>
       </Section>
 
-      <Section avoidBreak>
+      <Section avoidBreak className="mb-6">
         <Panel tone="ink">
           <Heading className="font-bold">Next steps</Heading>
           <P className="mt-3">
-            Tell us what to change. Then we agree the fee and start.
+            Tell us what to change. Then we start.
           </P>
-          <dl className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-8">
+          <dl className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-5">
             {CONTACTS.map(([label, value]) => (
               <div key={label} className="flex gap-2 text-[length:var(--doc-t-xs)]">
                 <dt className="text-[var(--doc-ink-soft)]">{label}</dt>
