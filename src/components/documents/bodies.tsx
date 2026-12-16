@@ -1,4 +1,5 @@
 import type { DocumentRecord } from "@/lib/documents/registry";
+import { CandysVisibilityProposal } from "./candys-visibility-proposal";
 import { DeiGratiaFeeSchedule } from "./dei-gratia-fee-schedule";
 import { DropynFeeSchedule } from "./dropyn-fee-schedule";
 import { GreaterHeightsProposal } from "./greater-heights-proposal";
@@ -34,6 +35,7 @@ const BODIES: Record<string, (record: DocumentRecord) => React.ReactNode> = {
   "SAH-BD-20261101-BIL-GSA-63": (record) => <GsaFeeBreakdown record={record} />,
   "SAH-BD-20261105-CON-GSA-64": (record) => <GsaContract record={record} />,
   "SAH-BD-20261109-PRO-HANNA-65": (record) => <HannaFirstVersion record={record} />,
+  "SAH-BD-20261216-PRO-CANDYS-66": (record) => <CandysVisibilityProposal record={record} />,
 };
 
 export function hasDocumentBody(id: string): boolean {

@@ -124,6 +124,7 @@ Derived from the client's name: a memorable token, uppercased, `A–Z0–9`, ≤
 | Nadkof Physiotherapy and Wellness Centre | `NADKOF` |
 | Ghana Student Awards | `GSA` |
 | Hanna | `HANNA` |
+| Candy’s Restaurant and Lounge Bar | `CANDYS` |
 
 Assigned once per client and reused across their documents.
 

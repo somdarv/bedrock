@@ -94,6 +94,23 @@ export const CATEGORY_LABELS: Record<DocumentCategory, string> = {
 
 const REGISTRY: DocumentRecord[] = [
   {
+    id: "SAH-BD-20261216-PRO-CANDYS-66",
+    reference: "PRO-CANDYS-66",
+    category: "proposals",
+    type: "Proposal",
+    title: "One Identity Online for Candy’s, Kokrobite",
+    client: "Candy’s Restaurant and Lounge Bar",
+    project: "Online Visibility",
+    issueDate: "16 December 2026",
+    validUntil: "6 January 2027",
+    status: "valid",
+    approver: { ...DEFAULT_APPROVER },
+    system: GENERATING_SYSTEM,
+    serial: null,
+    preparedAt: null,
+    prepared: false,
+  },
+  {
     id: "SAH-BD-20261109-PRO-HANNA-65",
     reference: "PRO-HANNA-65",
     category: "proposals",
