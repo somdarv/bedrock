@@ -37,40 +37,32 @@ const WORK: { title: string; items: string[] }[] = [
     items: [
       "Three shoots: the place and the food, the evening and sunset, a live band night.",
       "Every dish photographed at its menu price, for Google, Bolt and the website.",
-      "After that, one shoot every two weeks.",
+      "After that, one shoot every three to four weeks.",
     ],
   },
   {
     title: "3. Post every week",
     items: [
-      "Short videos with a face or a price: a plate and its price, sunset from the balcony.",
+      "Short videos with a face or a price: a plate and its price, sunset from the rooftop, drinks being made, the kitchen at work, guests at the table, and more.",
       "Live band nights: announced on Thursday, clips on the night.",
-      "For visitors from abroad: Detty December, a Ghana food guide, getting to Kokrobite.",
+      "For visitors from abroad: Detty December, a Ghana food guide, getting to Kokrobite, what a meal costs, and more.",
     ],
   },
   {
     title: "4. Bring guests back",
     items: [
-      "A code on each table lets guests join Candy’s list by choice.",
-      "One message a week by SMS or WhatsApp: “This weekend at Candy’s”.",
-      "A thank you the day after a visit, with the link to review.",
+      "A simple way to collect guests’ phone numbers at Candy’s.",
+      "Bolt orders already give us the phone numbers of guests who order.",
+      "We use these numbers to invite guests back by SMS and WhatsApp.",
       "Every review answered within two days.",
     ],
   },
 ];
 
-const YOURS = [
-  "Confirm the name, and send us the logo files.",
-  "Choose one mobile number for calls and WhatsApp.",
-  "Tell us who set up the Google listing, so we can get access.",
-  "Name one staff member to answer messages within minutes.",
-  "Approve each week’s posts within a day.",
-  "Take card payment, since visitors from abroad carry cards.",
-  "Put mosquito repellent on the tables from 5 pm.",
-];
+const YOURS = ["Access to the Google listing account.", "One number for calls and WhatsApp."];
 
 const DATES: [string, string][] = [
-  ["By 19 Dec", "Your answers, the number and the logins"],
+  ["By 19 Dec", "Google access and the one number, from you"],
   ["19 Dec", "First shoot: the place and the food"],
   ["By 24 Dec", "Google, Bolt and the socials set right, before Boxing Day"],
   ["4 Jan to 28 Feb", "The two month pilot: posts every week"],
@@ -176,7 +168,7 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
             ))}
           </tbody>
         </table>
-        <Note className="mt-3">These dates hold if your answers reach us by 19 December.</Note>
+        <Note className="mt-3">These dates hold if we have both by 19 December.</Note>
       </Section>
 
       <Section avoidBreak>
