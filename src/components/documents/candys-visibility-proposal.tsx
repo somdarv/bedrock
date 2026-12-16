@@ -59,6 +59,45 @@ const WORK: { title: string; items: string[] }[] = [
   },
 ];
 
+/** How a pilot week runs. Volumes fit a shoot every three to four weeks. */
+const PILOT_HOW = [
+  "Each Monday we send you the week’s posts. You approve them within a day.",
+  "About five posts a week: 10 short videos and 12 photos a month, on TikTok, Instagram and Facebook.",
+  "One Google post a week. Your staff posts WhatsApp Status every day.",
+  "Each video carries a code word. A guest who says it at the table tells us which video brought them.",
+  "A one page report on 1 February and 1 March. We review together on 3 March.",
+];
+
+const MONTHS: [string, string, string][] = [
+  [
+    "January",
+    "Be found, and look real",
+    "Show the place, the rooftop, the food with prices and the way in. Close Detty December. First live band clips after the 16 January shoot.",
+  ],
+  [
+    "February",
+    "Be seen, and bring guests back",
+    "Live band nights every week. Valentine’s dinner by the sea on 14 February. The food guide for visitors. The first messages to the guest list.",
+  ],
+];
+
+/** Samples, not a fixed list. The patron can change any of them before we film. */
+const IDEAS: [string, string][] = [
+  [
+    "A plate and its price",
+    "Special jollof leaves the kitchen and lands on a rooftop table, price on screen.",
+  ],
+  ["What GH₵200 buys two people", "We order for two and show the bill."],
+  ["Sunset from the rooftop", "One still shot, the time on screen."],
+  ["From the beach to the table", "Guests walk up from the sand to a full plate."],
+  ["How to eat banku and tilapia", "A staff member shows a visitor, step by step."],
+  ["Getting to Candy’s", "The drive from the Kokrobite junction, landmarks on screen."],
+  ["Meet the cook", "A face, a name and a favourite dish."],
+  ["Live band this Saturday", "Last week’s best clip, with the next date on screen."],
+  ["Valentine’s by the sea", "A table for two at sunset, with the set menu and price."],
+  ["Catch of the day", "Filmed each morning on the business phone for WhatsApp Status."],
+];
+
 const YOURS = ["Access to the Google listing account.", "One number for calls and WhatsApp."];
 
 const DATES: [string, string][] = [
@@ -67,7 +106,7 @@ const DATES: [string, string][] = [
   ["By 24 Dec", "Google, Bolt and the socials set right, before Boxing Day"],
   ["4 Jan to 28 Feb", "The two month pilot: posts every week"],
   ["8 to 16 Jan", "Second and third shoots. The website goes live."],
-  ["1 Feb", "First monthly report"],
+  ["1 Feb and 1 Mar", "Monthly reports"],
   ["3 Mar", "We review the pilot together"],
 ];
 
@@ -134,6 +173,52 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
             </div>
           ))}
         </div>
+      </Section>
+
+      <Section className="mb-8">
+        <H>The two month pilot</H>
+        <P>
+          January and February are a test. We post every week, count what works, and decide the next
+          step with you.
+        </P>
+        <p className="mt-5 break-after-avoid text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
+          How it works
+        </p>
+        <BulletList className="mt-2 space-y-1.5">
+          {PILOT_HOW.map((h) => (
+            <Bullet key={h}>{h}</Bullet>
+          ))}
+        </BulletList>
+        <p className="mt-5 break-after-avoid text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
+          Month by month
+        </p>
+        <table className="doc-table mt-2">
+          <tbody>
+            {MONTHS.map(([month, aim, what]) => (
+              <tr key={month}>
+                <td className="w-[8rem] align-top font-semibold text-[var(--doc-ink)]">{month}</td>
+                <td>
+                  <span className="block font-semibold text-[var(--doc-ink)]">{aim}</span>
+                  {what}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-5 break-after-avoid text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
+          Ten video ideas
+        </p>
+        <table className="doc-table mt-2">
+          <tbody>
+            {IDEAS.map(([idea, how]) => (
+              <tr key={idea}>
+                <td className="w-[14rem] align-top font-semibold text-[var(--doc-ink)]">{idea}</td>
+                <td>{how}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <Note className="mt-3">These are samples. You can change any of them before we film.</Note>
       </Section>
 
       <Section className="mb-8">
