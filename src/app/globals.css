@@ -467,6 +467,10 @@
 }
 
 @media print {
+  @page landscape {
+    size: A4 landscape;
+    margin: 0.5in 0.6in;
+  }
   @page {
     size: A4;
     /* Matches the on-screen 0.75in sheet padding, so the printed measure is the
@@ -504,6 +508,10 @@
   .avoid-break {
     page-break-inside: avoid;
     break-inside: avoid;
+  }
+  /* Prints a wide block, such as a month calendar, on a landscape page of its own. */
+  .page-landscape {
+    page: landscape;
   }
   /* Starts a new printed page, so a cover can sit on page one by itself. */
   .page-start {

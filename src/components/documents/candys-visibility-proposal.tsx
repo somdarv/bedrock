@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { type DocumentRecord } from "@/lib/documents/registry";
 import { DocumentFooter } from "./document-footer";
 import {
@@ -22,91 +23,209 @@ const FOUND = [
   "Guests love the breeze and the sea view. They complain about mosquitoes.",
 ];
 
-const WORK: { title: string; items: string[] }[] = [
+const WORK: { title: string; items: React.ReactNode[] }[] = [
   {
     title: "1. Set every listing right",
     items: [
       "One name, one mobile number for calls and WhatsApp, the same address and hours everywhere.",
       "Google, Bolt Food, TripAdvisor, Instagram, TikTok, Facebook and WhatsApp Business.",
-      "A one page website with the menu, a map, hours and a WhatsApp button.",
       "Then Apple Maps and Bing, and the directories that show a wrong name.",
     ],
   },
   {
-    title: "2. Shoot our own photos and video",
+    title: "2. Shoot our own photos and videos",
     items: [
-      "Three shoots: the place and the food, the evening and sunset, a live band night.",
-      "Every dish photographed at its menu price, for Google, Bolt and the website.",
-      "After that, one shoot every three to four weeks.",
+      <>
+        Three shoots: the <strong>place</strong>, the <strong>food</strong> and the{" "}
+        <strong>experience</strong>.
+      </>,
+      "The experience is the evenings, the sunsets, the live bands and the rest of a night at Candy’s.",
+      "Every dish photographed for Google and Bolt.",
+      "After that, two shoot days a month.",
     ],
   },
   {
     title: "3. Post every week",
     items: [
-      "Short videos with a face or a price: a plate and its price, sunset from the rooftop, drinks being made, the kitchen at work, guests at the table, and more.",
-      "Live band nights: announced on Thursday, clips on the night.",
-      "For visitors from abroad: Detty December, a Ghana food guide, getting to Kokrobite, what a meal costs, and more.",
+      "Short videos with a face, a price or the place.",
+      "Live band nights and events announced days or a week ahead, with clips from the last one.",
+      "For visitors from abroad: a Ghana food guide, getting to Kokrobite, what a meal costs, and more.",
+      "We plan ahead for the summer and the next holiday season, when visitors and people touring West Africa come for the sun.",
+      "For locals too: posts that inform, teach and make people curious, alongside the trends.",
     ],
   },
   {
     title: "4. Bring guests back",
     items: [
-      "A simple way to collect guests’ phone numbers at Candy’s.",
+      "A simple way to collect the phone numbers of walk in guests, if Candy’s does not do this already.",
       "Bolt orders already give us the phone numbers of guests who order.",
-      "We use these numbers to invite guests back by SMS and WhatsApp.",
+      "We use these numbers to invite guests back and ask for reviews, by SMS and WhatsApp.",
       "Every review answered within two days.",
+    ],
+  },
+  {
+    title: "5. Boost what works",
+    items: [
+      "We watch which posts do best and pay to boost them on social media.",
+      "We can also boost something you want pushed, like a band night or a new dish.",
+      "Google Ads and TikTok ads are open to us too, depending on what is working.",
+      "The ad money is separate from our fee. We agree each spend with you first.",
     ],
   },
 ];
 
-/** How a pilot week runs. Volumes fit a shoot every three to four weeks. */
+/**
+ * The split the owner set on 16/12/2026: the main page carries the experience, stories carry
+ * the plates, prices and recycled cuts. Coca-Cola and Zen Garden are the owner's examples.
+ */
+const SPLIT: { where: string; what: string; how: string }[] = [
+  {
+    where: "Main page",
+    what: "The experience",
+    how: "The sunset from the rooftop, band nights, the evenings, the food arriving, people eating and tasting. Prices and promos go here only for something big, like a special night.",
+  },
+  {
+    where: "Stories",
+    what: "About four days a week, mostly recycled",
+    how: "Plates and prices, short cuts of older videos, outtakes from the shoots, clips your staff send, and guests who tag Candy’s. Stories last a day, so the same plate can come back next week.",
+  },
+];
+
+/** What the pilot is really for. The owner asked that the rough start be admitted plainly. */
+const PILOT_FOR = [
+  "Our videographers learn the place and the people.",
+  "We fix the shoot days with you.",
+  "We spend evenings at Candy’s ourselves.",
+  "We learn what to capture and what people respond to.",
+];
+
+/** How a pilot week runs. 15 videos and 12 photos a month, set by the owner on 16/12/2026. */
 const PILOT_HOW = [
-  "Each Monday we send you the week’s posts. You approve them within a day.",
-  "About five posts a week: 10 short videos and 12 photos a month, on TikTok, Instagram and Facebook.",
-  "One Google post a week. Your staff posts WhatsApp Status every day.",
-  "Each video carries a code word. A guest who says it at the table tells us which video brought them.",
-  "A one page report on 1 February and 1 March. We review together on 3 March.",
+  "Each Friday we send you the posts for Monday to Sunday. You review them over the weekend, and we start posting on Monday.",
+  "Each month: 15 short videos and 12 photos on the main pages of TikTok, Instagram and Facebook.",
+  "Stories on about four days a week, spread across the week. Something goes out every day.",
+  "One Google post a week.",
+  "Your staff film anything interesting when guests are in and send it to us. We edit it into posts.",
+  "A one page report at the end of each month: what worked, how far we got and what it brought in.",
 ];
 
-const MONTHS: [string, string, string][] = [
+type Slot = "Video" | "Photo";
+
+/**
+ * A sample 30 days: day 1 is the first Monday of the pilot. Mondays carry a story only. Two
+ * band Saturdays carry a video and a photo. 15 videos and 12 photos, 27 main page posts.
+ */
+const MONTH: [Slot, string][][] = [
+  [],
+  [["Video", "First look at Candy’s"]],
+  [["Photo", "The rooftop"]],
+  [["Video", "Sunset from the rooftop"]],
+  [["Photo", "A Friday table"]],
+  [["Video", "Saturday night"]],
+  [["Video", "Sunday lunch"]],
+  [],
+  [["Photo", "Jollof arrives"]],
+  [["Video", "Beach to the table"]],
+  [["Photo", "Drinks at dusk"]],
+  [["Video", "Getting to Candy’s"]],
   [
-    "January",
-    "Be found, and look real",
-    "Show the place, the rooftop, the food with prices and the way in. Close Detty December. First live band clips after the 16 January shoot.",
+    ["Video", "Band night"],
+    ["Photo", "Band night"],
   ],
+  [["Photo", "Lazy Sunday"]],
+  [],
+  [["Video", "First taste"]],
+  [["Photo", "The sea view"]],
+  [["Video", "Banku and tilapia"]],
+  [["Photo", "The Friday crowd"]],
+  [["Video", "Saturday night"]],
+  [["Video", "Sunday with family"]],
+  [],
+  [["Photo", "The kitchen at work"]],
+  [["Video", "What GH₵200 buys two"]],
+  [["Photo", "Golden hour"]],
+  [["Video", "Friday on the rooftop"]],
   [
-    "February",
-    "Be seen, and bring guests back",
-    "Live band nights every week. Valentine’s dinner by the sea on 14 February. The food guide for visitors. The first messages to the guest list.",
+    ["Video", "Band night"],
+    ["Photo", "Band night"],
   ],
+  [["Photo", "Sunday sea breeze"]],
+  [],
+  [["Video", "The month at Candy’s"]],
 ];
 
-/** Samples, not a fixed list. The patron can change any of them before we film. */
-const IDEAS: [string, string][] = [
-  [
-    "A plate and its price",
-    "Special jollof leaves the kitchen and lands on a rooftop table, price on screen.",
-  ],
-  ["What GH₵200 buys two people", "We order for two and show the bill."],
-  ["Sunset from the rooftop", "One still shot, the time on screen."],
-  ["From the beach to the table", "Guests walk up from the sand to a full plate."],
-  ["How to eat banku and tilapia", "A staff member shows a visitor, step by step."],
-  ["Getting to Candy’s", "The drive from the Kokrobite junction, landmarks on screen."],
-  ["Live band this Saturday", "Last week’s best clip, with the next date on screen."],
-  ["Valentine’s by the sea", "A table for two at sunset, with the set menu and price."],
-  ["Catch of the day", "Filmed each morning on the business phone for WhatsApp Status."],
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+/** Story days, four a week and moved around. Monday always, since it has no main post. */
+const STORY_DAYS = new Set([1, 3, 5, 6, 8, 9, 11, 14, 15, 17, 19, 20, 22, 23, 25, 28, 29, 30]);
+
+/**
+ * Calendar marks. Rebuilt on 16/12/2026 for contrast: the old photo and story chips sat on fills
+ * one step apart and vanished in print. Video is black, photo is a deep sand with dark text, and
+ * a story has a dashed outline, so the three differ in shape as well as tone.
+ */
+const SAND = "bg-[#d3cbbb]";
+const MARK = "block rounded-[4px] px-1.5 py-[3px] font-medium";
+const MARK_TONE = {
+  Video: "bg-[#131211] text-white",
+  Photo: `${SAND} text-[#12110f]`,
+} as const;
+
+/** Dashed, like the ring round a story on Instagram and TikTok: here today, gone tomorrow. */
+function StoryMark({ label = "Story" }: { label?: string }) {
+  return (
+    <span className="block rounded-[4px] border-[1.5px] border-dashed border-[#131211] bg-white px-1.5 py-[2px] font-medium text-[#12110f]">
+      {label}
+    </span>
+  );
+}
+
+const VIDEO_COUNT = MONTH.flat().filter(([slot]) => slot === "Video").length;
+const PHOTO_COUNT = MONTH.flat().filter(([slot]) => slot === "Photo").length;
+
+/** The key and the month's totals, read before the calendar. */
+function MonthKey() {
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[10px] bg-[var(--doc-fill-quiet)] px-5 py-2.5 text-[12px] text-[var(--doc-ink-body)]">
+      <span className="flex items-center gap-2">
+        <span className={`${MARK} ${MARK_TONE.Video}`}>Video</span>
+        Main page, {VIDEO_COUNT} a month
+      </span>
+      <span className="flex items-center gap-2">
+        <span className={`${MARK} ${MARK_TONE.Photo}`}>Photo</span>
+        Main page, {PHOTO_COUNT} a month
+      </span>
+      <span className="flex items-center gap-2">
+        <StoryMark />
+        {STORY_DAYS.size} days a month, a mix of everything
+      </span>
+      <span className="ml-auto font-semibold text-[var(--doc-ink)]">
+        Something goes out every day
+      </span>
+    </div>
+  );
+}
+
+/** One sample video, shot by shot. */
+const STORYBOARD: [string, string][] = [
+  ["0 to 3 s", "The sun low over the sea, music from the bar. On screen: 6:12 pm, Kokrobite."],
+  ["3 to 8 s", "A cold drink set down on a rooftop table, the sea behind it."],
+  ["8 to 15 s", "Friends laughing. A plate of grilled tilapia arrives."],
+  ["15 to 20 s", "The sun touches the water. On screen: Candy’s, Kokrobite."],
 ];
 
-const YOURS = ["Access to the Google listing account.", "One number for calls and WhatsApp."];
+const YOURS = [
+  "Access to the Google listing account.",
+  "One number for calls and WhatsApp.",
+  "The one name we use for Candy’s everywhere.",
+];
 
 const DATES: [string, string][] = [
-  ["By 19 Dec", "Google access and the one number, from you"],
-  ["19 Dec", "First shoot: the place and the food"],
-  ["By 24 Dec", "Google, Bolt and the socials set right, before Boxing Day"],
-  ["4 Jan to 28 Feb", "The two month pilot: posts every week"],
-  ["8 to 16 Jan", "Second and third shoots. The website goes live."],
-  ["1 Feb and 1 Mar", "Monthly reports"],
-  ["3 Mar", "We review the pilot together"],
+  ["First", "You send us the three things above"],
+  ["Two days later", "Google, Bolt, the directories and the social accounts set right"],
+  ["Then", "The first shoot, on a day we agree with you. The two month pilot starts after it."],
+  ["During the pilot", "Two shoot days a month"],
+  ["End of the pilot", "We review it together and decide the next step"],
 ];
 
 const CONTACTS = [
@@ -114,6 +233,90 @@ const CONTACTS = [
   ["Phone", "+233 59 212 3054"],
   ["Email", "hello@saharabasetech.com"],
 ];
+
+const WEEKS = Array.from({ length: Math.ceil(MONTH.length / 7) }, (_, w) =>
+  MONTH.slice(w * 7, w * 7 + 7),
+);
+
+/** The same month on a phone: one block a week, one row a day, so no topic is cut short. */
+function MonthList() {
+  return (
+    <div className="mt-3 space-y-3 sm:hidden print:hidden">
+      {WEEKS.map((days, w) => (
+        <div key={w} className="overflow-hidden rounded-[10px] bg-[#e1ddd4] text-[13px] leading-[1.3]">
+          <p className="bg-[#f1efea] px-3 py-1.5 font-bold text-[#12110f]">Week {w + 1}</p>
+          <div className="space-y-[2px] pt-[2px]">
+            {days.map((posts, d) => {
+              const day = w * 7 + d + 1;
+              return (
+                <div key={d} className="flex items-start gap-3 bg-white px-3 py-2">
+                  <span className="w-[3.25rem] shrink-0 pt-[3px] font-semibold text-[#63615a]">
+                    {WEEKDAYS[d]} {day}
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
+                    {posts.map(([slot, topic], n) => (
+                      <span key={n} className={`${MARK} ${MARK_TONE[slot]}`}>
+                        {topic}
+                      </span>
+                    ))}
+                    {STORY_DAYS.has(day) && <StoryMark />}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The sample month: a week label, then Monday to Sunday. White days sit on a darker ground, so
+ * each day stands apart without a border. The header is a light fill: black there drew the eye
+ * away from the posts (owner, 16/12/2026).
+ */
+function MonthGrid() {
+  const weeks = WEEKS;
+  return (
+    <div className="mt-3 hidden overflow-hidden rounded-[10px] bg-[#e1ddd4] text-[12px] leading-[1.25] sm:block print:block">
+      <div className="grid grid-cols-[3.75rem_repeat(7,minmax(0,1fr))] gap-[2px]">
+        <div className="bg-[#f1efea]" />
+        {WEEKDAYS.map((d) => (
+          <div
+            key={d}
+            className="bg-[#f1efea] py-1.5 text-center text-[13px] font-bold text-[#12110f]"
+          >
+            {d}
+          </div>
+        ))}
+        {weeks.map((days, w) => (
+          <Fragment key={w}>
+            <div className="flex items-start justify-center bg-[#f1efea] pt-2 font-bold text-[#12110f]">
+              Wk {w + 1}
+            </div>
+            {WEEKDAYS.map((_, d) => {
+              const day = w * 7 + d + 1;
+              const posts = days[d];
+              if (!posts) return <div key={d} className="bg-[var(--doc-fill-quiet)]" />;
+              return (
+                <div key={d} className="flex min-h-[3.9rem] flex-col gap-[3px] bg-white px-2 py-1.5">
+                  <span className="font-semibold text-[#63615a]">{day}</span>
+                  {posts.map(([slot, topic], n) => (
+                    <span key={n} className={`${MARK} ${MARK_TONE[slot]}`}>
+                      {topic}
+                    </span>
+                  ))}
+                  {STORY_DAYS.has(day) && <StoryMark />}
+                </div>
+              );
+            })}
+          </Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function H({ children }: { children: React.ReactNode }) {
   return <Heading className="mb-3 break-after-avoid font-bold">{children}</Heading>;
@@ -137,13 +340,17 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
 
       <Section className="mb-8">
         <Eyebrow>Prepared For</Eyebrow>
-        <Heading size="h2" className="mt-3">
+        {/* The leading is set here because Heading's size class knocks out its own leading. */}
+        <Heading size="h2" className="mt-1 leading-[1.15]">
           Candy’s Restaurant and Lounge Bar, Kokrobite
         </Heading>
-        <P className="mt-5">
-          Saharabase Technologies is a digital agency in Accra. When we met on 14 December, you
-          asked us to make Candy’s easy to find online, and the same everywhere. Your logo and
-          colours stay as they are. This is how we would do it.
+        <P className="mt-3">
+          This document shows where Candy’s stands online today, and where we can take it. Your logo
+          and colours stay as they are.
+        </P>
+        <P className="mt-3">
+          Treat it as a starting point. The numbers, the length of the pilot and the plan itself can
+          all change once we talk it through with you.
         </P>
       </Section>
 
@@ -160,13 +367,13 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
         <H>What we will do</H>
         <div className="space-y-4">
           {WORK.map((w) => (
-            <div key={w.title} className="avoid-break">
-              <p className="text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
+            <div key={w.title}>
+              <p className="break-after-avoid text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
                 {w.title}
               </p>
               <BulletList className="mt-2 space-y-1.5">
-                {w.items.map((i) => (
-                  <Bullet key={i}>{i}</Bullet>
+                {w.items.map((item, n) => (
+                  <Bullet key={n}>{item}</Bullet>
                 ))}
               </BulletList>
             </div>
@@ -175,11 +382,55 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
       </Section>
 
       <Section className="mb-8">
+        <H>The main page shows the experience</H>
+        <P>
+          A stranger who opens Candy’s page should feel the evening before they see a price. So the
+          main page carries the experience, and the stories carry the rest.
+        </P>
+        <table className="doc-table mt-4">
+          <tbody>
+            {SPLIT.map((row) => (
+              <tr key={row.where}>
+                <td className="block pb-0 max-sm:rounded-none sm:table-cell sm:pb-[0.8rem] align-top font-semibold text-[var(--doc-ink)] sm:w-[9rem]">
+                  {row.where}
+                </td>
+                <td className="block pt-1 sm:table-cell sm:pt-[0.8rem]">
+                  <span className="block font-semibold text-[var(--doc-ink)]">{row.what}</span>
+                  {row.how}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <P className="mt-4">
+          Coca-Cola is the best known example. Its adverts show people and the moment they share. The
+          bottle is only part of the scene. Closer to home, Zen Garden in Labone sells its nights:
+          live bands, palm wine music, jazz and the crowd. That is what we aim for.
+        </P>
+        <P className="mt-3">
+          It will be hard to get right. We would still rather set this habit from the first post than
+          fill the page with price lists and try to change it later. People come to know a page by
+          what it shows them.
+        </P>
+      </Section>
+
+      <Section className="mb-8">
         <H>The two month pilot</H>
         <P>
-          January and February are a test. We post every week, count what works, and decide the next
-          step with you.
+          The pilot runs for two months. The aim is to get activity up on social media. It opens by
+          introducing Candy’s to people who have not been. We post every week, count what works, and
+          decide the next step with you.
         </P>
+        <P className="mt-3">
+          The first weeks will not look the way we want. The pilot is when we set up the work behind
+          the posts:
+        </P>
+        <BulletList className="mt-2 space-y-1.5">
+          {PILOT_FOR.map((f) => (
+            <Bullet key={f}>{f}</Bullet>
+          ))}
+        </BulletList>
+        <P className="mt-3">By the third month we expect to be in a rhythm.</P>
         <p className="mt-5 break-after-avoid text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
           How it works
         </p>
@@ -188,36 +439,60 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
             <Bullet key={h}>{h}</Bullet>
           ))}
         </BulletList>
-        <p className="mt-5 break-after-avoid text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
-          Month by month
+      </Section>
+
+      <Section avoidBreak className="page-landscape mb-8">
+        <H>A month of posts</H>
+        <P>
+          Thirty days at {VIDEO_COUNT} videos and {PHOTO_COUNT} photos. Day 1 is the first Monday of
+          the pilot. Mondays carry a story only, and the two band nights get a video and a photo
+          each. The topics are examples, and you can change any of them.
+        </P>
+        <MonthKey />
+        <MonthGrid />
+        <MonthList />
+      </Section>
+
+      <Section className="mb-8">
+        <H>What a post looks like</H>
+        <p className="mt-1 break-after-avoid text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
+          A video for the main page: sunset from the rooftop, 20 seconds
         </p>
-        <table className="doc-table mt-2">
-          <tbody>
-            {MONTHS.map(([month, aim, what]) => (
-              <tr key={month}>
-                <td className="w-[8rem] align-top font-semibold text-[var(--doc-ink)]">{month}</td>
-                <td>
-                  <span className="block font-semibold text-[var(--doc-ink)]">{aim}</span>
-                  {what}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="mt-5 break-after-avoid text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
-          Nine video ideas
-        </p>
-        <table className="doc-table mt-2">
-          <tbody>
-            {IDEAS.map(([idea, how]) => (
-              <tr key={idea}>
-                <td className="w-[14rem] align-top font-semibold text-[var(--doc-ink)]">{idea}</td>
-                <td>{how}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <Note className="mt-3">These are samples. You can change any of them before we film.</Note>
+        <div className="avoid-break mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {STORYBOARD.map(([time, shot]) => (
+            <div
+              key={time}
+              className="rounded-[var(--doc-r-inset)] bg-[var(--doc-fill)] p-3 text-[length:var(--doc-t-xs)] leading-[1.5] text-[var(--doc-ink-body)]"
+            >
+              <span className="mb-1 block font-semibold text-[var(--doc-ink)]">{time}</span>
+              {shot}
+            </div>
+          ))}
+        </div>
+        <P className="mt-2">
+          Caption: “The sun goes down right here every evening. Come early for a rooftop table.”
+        </P>
+        <div className="avoid-break mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-[var(--doc-r-inset)] bg-[var(--doc-fill)] p-4">
+            <p className="text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
+              A photo for the main page
+            </p>
+            <p className="mt-1 text-[length:var(--doc-t-xs)] leading-[1.6] text-[var(--doc-ink-body)]">
+              Two guests just up from the beach, sand still on their feet. A hand sets special jollof
+              in front of them. Late afternoon light. No price. Caption: “The beach first. Then
+              jollof at Candy’s.”
+            </p>
+          </div>
+          <div className="rounded-[var(--doc-r-inset)] bg-[var(--doc-fill)] p-4">
+            <p className="text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
+              A story
+            </p>
+            <p className="mt-1 text-[length:var(--doc-t-xs)] leading-[1.6] text-[var(--doc-ink-body)]">
+              The same jollof, cut from the shoot. A price sticker reads GH₵120, with a button to
+              order on Bolt or message on WhatsApp. It can run again any week.
+            </p>
+          </div>
+        </div>
       </Section>
 
       <Section className="mb-8">
@@ -232,34 +507,33 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
       <Section className="mb-8">
         <H>How we measure it</H>
         <P>
-          We start from 42 Google reviews at 4.3, 38 Bolt ratings at 4.3, and no social pages. Each
-          month you get one page on what we posted and what it brought in. Nobody can promise a set
-          number of followers or guests.
+          We start from 42 Google reviews at 4.3, 38 Bolt ratings at 4.3, and no social pages. The
+          monthly report measures against these. Nobody can promise a set number of followers or
+          guests.
         </P>
       </Section>
 
-      <Section className="mb-8">
+      <Section avoidBreak className="mb-8">
         <H>Timeline</H>
         <table className="doc-table">
           <tbody>
             {DATES.map(([when, what]) => (
               <tr key={when}>
-                <td className="w-[11rem] font-semibold whitespace-nowrap text-[var(--doc-ink)]">
+                <td className="block pb-0 max-sm:rounded-none sm:table-cell sm:pb-[0.8rem] align-top font-semibold whitespace-nowrap text-[var(--doc-ink)] sm:w-[11rem]">
                   {when}
                 </td>
-                <td>{what}</td>
+                <td className="block pt-1 sm:table-cell sm:pt-[0.8rem]">{what}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <Note className="mt-3">These dates hold if we have both by 19 December.</Note>
       </Section>
 
       <Section avoidBreak>
         <Panel tone="ink">
           <Heading className="font-bold">Next steps</Heading>
           <P className="mt-3">
-            Tell us what to change. Then we agree the fee and start with the first shoot.
+            Tell us what to change. Then we agree the fee and start.
           </P>
           <dl className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-8">
             {CONTACTS.map(([label, value]) => (
@@ -272,7 +546,7 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
         </Panel>
       </Section>
 
-      <Section avoidBreak className="mb-10">
+      <Section avoidBreak>
         <p className="text-[length:var(--doc-t-body)] font-semibold text-[var(--doc-ink)]">
           Richard Somda
         </p>
