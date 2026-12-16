@@ -217,7 +217,6 @@ const STORYBOARD: [string, string][] = [
 
 /** The fee, set by the owner on 16/12/2026. Stated once here and used by the price part. */
 const MONTHLY_FEE = 3500;
-const PILOT_MONTHS = 2;
 const ghs = (n: number) => `GHS ${n.toLocaleString("en-GB")}`;
 
 const COVERED = [
@@ -518,13 +517,7 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
       <Section avoidBreak className="mb-8">
         <H>The price</H>
         <Panel tone="base">
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-            <Figure value={ghs(MONTHLY_FEE)} caption="a month" />
-            <p className="max-w-[20rem] text-[length:var(--doc-t-xs)] leading-[1.6] text-[var(--doc-ink-body)] sm:text-right">
-              The two month pilot comes to {ghs(MONTHLY_FEE * PILOT_MONTHS)}. Ad money for boosts
-              is separate.
-            </p>
-          </div>
+          <Figure value={ghs(MONTHLY_FEE)} caption="a month" />
           <BulletList className="mt-4 grid space-y-0 gap-y-1 sm:grid-cols-2 sm:gap-x-8">
             {COVERED.map((c) => (
               <Bullet key={c}>{c}</Bullet>
