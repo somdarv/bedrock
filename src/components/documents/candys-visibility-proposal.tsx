@@ -92,7 +92,6 @@ const IDEAS: [string, string][] = [
   ["From the beach to the table", "Guests walk up from the sand to a full plate."],
   ["How to eat banku and tilapia", "A staff member shows a visitor, step by step."],
   ["Getting to Candy’s", "The drive from the Kokrobite junction, landmarks on screen."],
-  ["Meet the cook", "A face, a name and a favourite dish."],
   ["Live band this Saturday", "Last week’s best clip, with the next date on screen."],
   ["Valentine’s by the sea", "A table for two at sunset, with the set menu and price."],
   ["Catch of the day", "Filmed each morning on the business phone for WhatsApp Status."],
@@ -206,7 +205,7 @@ export function CandysVisibilityProposal({ record }: { record: DocumentRecord })
           </tbody>
         </table>
         <p className="mt-5 break-after-avoid text-[length:var(--doc-t-body)] font-bold text-[var(--doc-ink)]">
-          Ten video ideas
+          Nine video ideas
         </p>
         <table className="doc-table mt-2">
           <tbody>
