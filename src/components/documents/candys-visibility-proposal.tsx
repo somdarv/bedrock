@@ -215,8 +215,8 @@ const STORYBOARD: [string, string][] = [
   ["15 to 20 s", "The sun touches the water. On screen: Candy’s, Kokrobite."],
 ];
 
-/** The fee, set by the owner on 16/12/2026. Stated once here and used by the price part. */
-const MONTHLY_FEE = 3500;
+/** The fee, set by the owner on 16/12/2026 and lowered to 2,500 on 17/12/2026. Stated once here and used by the price part. */
+const MONTHLY_FEE = 2500;
 const ghs = (n: number) => `GHS ${n.toLocaleString("en-GB")}`;
 
 const COVERED = [
@@ -342,8 +342,8 @@ function H({ children }: { children: React.ReactNode }) {
  *  - Rewritten short on 16/12/2026 at the owner's ask: plain formatting, four pages at most,
  *    straight to the point, no shared folder. The diagram version is in git (69b3006).
  *  - Not a rebrand. The logo and colours stay.
- *  - No "We give first" panel, by the owner's choice on 16/12/2026. The fee, GHS 3,500 a month,
- *    was added the same day.
+ *  - No "We give first" panel, by the owner's choice on 16/12/2026. The fee was added the same day
+ *    at GHS 3,500 a month, then lowered to GHS 2,500 a month on 17/12/2026.
  *  - "People who buy from boat" was read as Bolt Food buyers.
  */
 export function CandysVisibilityProposal({ record }: { record: DocumentRecord }) {
